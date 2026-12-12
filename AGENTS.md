@@ -1,31 +1,33 @@
-# Agent Context — Facundo-Guarnier
+# Contexto del agente — Facundo-Guarnier
 
-GitHub profile repo — renders on the user's GitHub landing page. Name MUST stay equal to the username.
+Repo de perfil de GitHub: se muestra en la portada del perfil del owner. El nombre DEBE ser igual al usuario.
 
 **Stack:** Markdown
-**Owner:** Personal
+**Dueño:** personal
 
-> ⚠️ Full methodology ⊥ installed here yet. Template: `guarnold-hub/base-proyectos/`.
-> Until then, this file + `README.md` are the whole context of this repo.
+> La metodología completa todavía no está instalada acá (plantilla: `guarnold-hub/base-proyectos/`).
+> Hasta entonces, este archivo y `README.md` son todo el contexto del repo.
 
-## Hard rules (non-negotiable)
+## Reglas duras
 
-- **⊥ `git push` to `main`.** To `dev` only if the owner asks. The owner pushes on their own: ⊥ remind them; `git fetch` before claiming ahead/behind.
-- El PR de `dev` a `main` se abre solo cuando el owner pide el merge y lo siguiente es mergearlo. Un PR abierto corre GitHub Actions en cada push a `dev` y los minutos son limitados: un PR que queda esperando los gasta sin motivo. No se abre «para ir adelantando» ni «para que quede listo».
-- Branches: `main` = stable/prod · `dev` = daily work (default). ⊥ commit straight to `main`.
-- **Done = all 3, actually run (⊥ assumed):** build clean · lint clean (where configured) · tests green (where they exist).
-  Fails → report the real output. ⊥ `--no-verify` to dodge a hook.
-- Non-trivial change → plan first. Touches DB, permissions, several files, or changes behavior → always.
-- Verification agents (gap/contradiction hunting) are token-expensive → normal review: just run it. **Ask the owner only before a big or costly sweep** (many agents, Ultracode, a large workflow).
-- Autonomy: finish until it's right; ⊥ "shall I continue?", ⊥ asking permission for the basics; ask only real decisions.
+- **Git**: el agente commitea en `dev`. `main` es producción: entra solo por PR desde `dev` y el merge lo autoriza el owner. Nunca un commit directo a `main`. El agente no hace `git push` a `main`, ni a `dev` sin que el owner lo pida o el flujo lo necesite; el owner pushea por su cuenta (no se le recuerda, y antes de afirmar `ahead`/`behind` se hace `git fetch`).
+- **PR**: se abre solo cuando el owner pide el merge y lo siguiente es mergearlo. Un PR abierto corre GitHub Actions en cada push a `dev` y los minutos son limitados: un PR que queda esperando los gasta sin motivo. No se abre «para ir adelantando» ni «para que quede listo».
+- Staging explícito: `git add <archivo>`, nunca `git add -A` ni `git add .`.
+- **Listo** = compila + lint limpio (donde esté configurado) + tests en verde (donde existan), ejecutados de verdad. Si algo falla, se reporta la salida real. Nunca `--no-verify` para esquivar un hook.
+- **Docker corre en el server, no en esta PC.** La base local de Supabase se usa con `supa <cmd>` (mismos argumentos que `supabase`); nunca `supabase start`, `npx supabase`, `docker exec` local ni Docker Desktop.
+- **Tareas**: todas en GuarNote, por el MCP `guarnote`, con el `project_id` de este repo en **cada** llamada (sección «Tareas → GuarNote»). Las carga la sesión principal; un subagente devuelve los pendientes en su informe. Si el MCP falla, se anota en `.borrador-guarnote.md` y se sigue trabajando.
+- **Plan primero** para cualquier cambio no trivial: toca la base, permisos, varios archivos o cambia comportamiento.
+- **Agentes de verificación** (buscar huecos o contradicciones): preguntar al owner solo antes de un barrido grande o caro (muchos agentes, Ultracode, workflow grande). Revisiones normales: sin preguntar.
+- **Autonomía**: terminar el trabajo hasta que quede bien; no preguntar «¿sigo?» ni pedir permiso para lo básico; preguntar solo decisiones reales.
+- Todo lo propio, en español.
 
-## Context
+Detalle de la forma de trabajo, en el hub (repo hermano `guarnold-hub`; si no está en esta máquina, alcanzan las reglas de este archivo): `guarnold-hub/base-proyectos/docs/reglas-de-trabajo.md`, `guarnold-hub/base-proyectos/docs/guides/tareas-en-guarnote.md`, `guarnold-hub/base-proyectos/docs/principles/trabajo-con-varios-agentes.md` y `guarnold-hub/docs/docker-en-el-server.md`.
 
-- Lives in `D:/Repositorios_GitHub/tools/Facundo-Guarnier` — a container of independent repos.
-  The `AGENTS.md` at that root explains the whole setup.
-- Owner's generic rules: `D:/Repositorios_GitHub/guarnold-hub/.claude/memory/` → start at `MEMORY.md`.
-  Path ⊥ exists (other machine / external dev) → skip it, this file stands alone.
-- What this project does → `README.md` here.
+## Contexto
+
+- Vive en `D:/Repositorios_GitHub/tools/Facundo-Guarnier`, dentro de un contenedor de repos independientes; el `AGENTS.md` de esa raíz explica el conjunto.
+- Reglas genéricas del owner: `guarnold-hub/.claude/memory/MEMORY.md` (índice; se abre solo el tema que la tarea necesita). Si el hub no está en esta máquina, este archivo alcanza solo.
+- Qué hace el proyecto: `README.md`.
 
 ## Tareas → GuarNote
 
@@ -45,15 +47,14 @@ Si el MCP no responde: anotar en `.borrador-guarnote.md` (excluido en `.git/info
 
 Al cerrar un trabajo, los pendientes importantes se cargan con `create_task` sin preguntar y se avisan los números.
 
-Formato, estados y flujo completos: `docs/guides/tareas-en-guarnote.md` (si el repo no la tiene, está en `base-proyectos/docs/guides/` del hub).
+Formato, estados y flujo completos: `guarnold-hub/base-proyectos/docs/guides/tareas-en-guarnote.md` (solo en el hub).
 
-## Learnings
+## Aprendizajes
 
-Learning specific to THIS repo → document it HERE, versioned with the code.
-Useful in ANY project → belongs in the hub, ⊥ here.
+Lo útil solo en este repo se anota en este archivo, versionado con el código. Lo útil en cualquier proyecto va al hub.
 
-- `README.md` (English, the one GitHub shows) and `README.es.md` (Spanish) are the same page in two
-  languages with a language switch at the top. Edit BOTH together; ⊥ let one drift.
-- `banner.svg` is the live banner (editable text: the JSON panel is plain `<text>`). `banner.png` and
-  `banner_template/` are the old one, kept for reference.
-- Every claim in the README must be checkable (portfolio, repos, GitHub). ⊥ invent skills or numbers.
+- `README.md` (inglés, el que muestra GitHub) y `README.es.md` (español) son la misma página en dos
+  idiomas, con un selector de idioma arriba. Se editan los DOS juntos; no se deja que uno se desvíe.
+- `banner.svg` es el banner vigente (texto editable: el panel JSON es `<text>` común). `banner.png` y
+  `banner_template/` son el anterior, se conservan como referencia.
+- Toda afirmación del README tiene que poder comprobarse (portfolio, repos, GitHub). No se inventan habilidades ni cifras.
