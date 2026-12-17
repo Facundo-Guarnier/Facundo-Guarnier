@@ -84,9 +84,9 @@ Al cerrar un trabajo, los pendientes importantes se cargan con `create_task` sin
 
 Formato, estados y flujo completos: `guarnold-hub/base-proyectos/docs/guides/tareas-en-guarnote.md` (solo en el hub).
 
-## Aprendizajes
+## Reglas propias del repo
 
-Lo útil solo en este repo se anota en este archivo, versionado con el código. Lo útil en cualquier proyecto va al hub.
+Los aprendizajes que sirven solo en este repo van en `.agents/memory/learnings.md` (se crea cuando haga falta), versionado con el código. Lo útil en cualquier proyecto va al hub.
 
 - `README.md` (inglés, el que muestra GitHub) y `README.es.md` (español) son la misma página en dos
   idiomas, con un selector de idioma arriba. Se editan los DOS juntos; no se deja que uno se desvíe.
