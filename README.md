@@ -28,7 +28,7 @@
     <td width="25%" valign="top" align="center">
       <b>AI-assisted<br>engineering</b><br><br>
       <sub>Coding agents under tool-enforced limits and written rules. Details below.</sub><br><br>
-      <img src="https://img.shields.io/badge/-Claude_Code-D97757?style=flat-square&logo=claude&logoColor=white" alt="Claude Code"> <img src="https://img.shields.io/badge/-Antigravity-4285F4?style=flat-square" alt="Antigravity"> <img src="https://img.shields.io/badge/-MCP-0A84FF?style=flat-square" alt="MCP"> <img src="https://img.shields.io/badge/-Agents-0A84FF?style=flat-square" alt="Agents"> <img src="https://img.shields.io/badge/-Prompt_engineering-0A84FF?style=flat-square" alt="Prompt engineering">
+      <img src="https://img.shields.io/badge/-Claude_Code-D97757?style=flat-square&logo=claude&logoColor=white" alt="Claude Code"> <img src="https://img.shields.io/badge/-MCP-0A84FF?style=flat-square" alt="MCP"> <img src="https://img.shields.io/badge/-Agents-0A84FF?style=flat-square" alt="Agents"> <img src="https://img.shields.io/badge/-Prompt_engineering-0A84FF?style=flat-square" alt="Prompt engineering">
     </td>
     <td width="25%" valign="top" align="center">
       <b>LLM-powered<br>products</b><br><br>
@@ -51,7 +51,7 @@
 <h2 align="center">How I work with coding agents</h2>
 
 <p align="center">
-  I code with Claude Code and Antigravity. What keeps that under control, split into
+  I code with Claude Code. What keeps that under control, split into
   what tools enforce and what is a written rule.
 </p>
 
@@ -61,8 +61,8 @@
       <b>Enforced by tools</b>
       <ul>
         <li><code>main</code> is protected in nearly all my app repos: changes land only through a pull request.</li>
-        <li>Each repo has a command allowlist for the agent. Anything outside it needs my approval.</li>
-        <li>Claude Code hooks review database migrations as the agent writes them.</li>
+        <li>In my main apps with a database, the agent has a command allowlist. Anything outside it needs my approval.</li>
+        <li>In those same apps, Claude Code hooks review database migrations as the agent writes them.</li>
         <li>Pre-commit runs secret scanning (gitleaks), lint and type-check on every commit.</li>
       </ul>
     </td>
